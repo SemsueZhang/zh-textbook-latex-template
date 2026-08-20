@@ -1,0 +1,17 @@
+# LaTeX 编译辅助文件
+*.aux
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.bbl
+*.blg
+*.brf
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+*.claude
+
+# 若不想把编译出的 PDF 纳入版本管理，取消下面一行的注释：
+# *.pdf

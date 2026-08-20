@@ -1,0 +1,30 @@
+% ---------- 封面 + 版权页 ----------
+% 文字来自 main.tex 中配置的模板字段（\booktitle 等），此文件一般无需修改。
+
+\begin{titlepage}
+    \thispagestyle{empty}
+    \vspace*{1.8cm}
+    \noindent{\color{accent}\rule{\textwidth}{3pt}}\par
+    \vspace{1.2cm}
+    {\small\color{muted}\bfseries\bookedition}\par
+    \vfill
+    {\fontsize{26}{32}\selectfont\bfseries\color{ink}\booktitle\par}
+    \vspace{0.9cm}
+    {\color{accent}\rule{4.5cm}{1.5pt}}\par
+    \vspace{1.1cm}
+    {\normalsize\color{muted}\authorname\par}
+    \vfill
+    \noindent\begin{tabular*}{\textwidth}{@{}l@{\extracolsep{\fill}}r@{}}
+        \small\color{muted}\publisher & \small\color{muted}\today
+    \end{tabular*}
+    \par\vspace{0.6cm}
+    \noindent{\color{rulegray}\rule{\textwidth}{0.5pt}}
+\end{titlepage}
+
+% ---------- 版权页 ----------
+\clearpage
+\thispagestyle{empty}
+\vspace*{\fill}
+\noindent 版权所有 \copyright\ \authorname \\[0.5em]
+ISBN: \bookisbn \\[0.5em]
+排版日期：\today

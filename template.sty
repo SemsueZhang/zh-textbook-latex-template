@@ -1,0 +1,204 @@
+% ============================================================
+%  编辑部教材风格模板 —— 整体样式文件
+%  文件名：template.sty  版本：v1.0（2026-08-20）
+%
+%  职责：集中管理全部排版样式，保证不同书籍「换皮不换骨」。
+%  用法：主文件 main.tex 中写 \usepackage{template}
+%
+%  常用修改入口（搜索对应段落即可）：
+%     · 页面边距    —— 第 1 节 \geometry
+%     · 强调色      —— 第 2 节 \definecolor
+%     · 章/节标题   —— 第 3、4 节 \titleformat
+%     · 页眉页脚    —— 第 6 节 fancyhdr
+%     · 定理环境名  —— 第 8 节 \newtheorem
+%     · 封面文字    —— 第 11 节 可配置字段（也可在 main.tex 覆盖）
+% ============================================================
+
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{template}[2026/08/20 v1.0 编辑部教材模板]
+
+% ========== 1. 页面布局 ==========
+\RequirePackage{geometry}
+\geometry{%
+    b5paper,
+    left=2.8cm,
+    right=2.2cm,
+    top=2.6cm,
+    bottom=2.5cm,
+    headheight=24pt,
+    footskip=1.2cm,
+    bindingoffset=0.3cm
+}
+
+% ========== 2. 颜色与字体 ==========
+\RequirePackage{xcolor}
+\definecolor{ink}{gray}{0.15}         % 正文与标题
+\definecolor{accent}{gray}{0.35}      % 强调色
+\definecolor{muted}{gray}{0.45}       % 辅助文字
+\definecolor{rulegray}{gray}{0.78}    % 细线
+\definecolor{chapterbg}{gray}{0.96}   % 章首页浅灰底
+\RequirePackage{microtype}
+\RequirePackage{tikz}
+
+% ========== 3. 章标题（右对齐标题 + 右侧黑色竖线） ==========
+\RequirePackage{titlesec}
+
+\newcommand{\chaptertitlebox}[1]{%
+    \noindent\begin{tikzpicture}[baseline=(band.center)]
+        \node[rectangle, shade, left color=white, right color=chapterbg,
+            minimum width=\linewidth, minimum height=3.6cm, inner sep=0pt] (band) {};
+        \node[anchor=east, inner sep=0pt, xshift=-1.7em] at (band.east) {%
+            \begin{minipage}[c][3.4cm][c]{0.48\linewidth}
+                \raggedleft\color{ink}
+                {\fontsize{21}{26}\selectfont\bfseries 第\,\chinese{chapter}\,章}\\[0.6cm]
+                {\fontsize{23}{29}\selectfont\bfseries #1}
+            \end{minipage}%
+        };
+        \node[anchor=east, fill=black!65, minimum width=2pt, minimum height=3.6cm,
+            inner sep=0pt] at ([xshift=-2.5pt]band.east) {};
+    \end{tikzpicture}%
+}
+
+\newcommand{\chaptertitleboxnumberless}[1]{%
+    \noindent\begin{tikzpicture}[baseline=(band.center)]
+        \node[rectangle, shade, left color=white, right color=chapterbg,
+            minimum width=\linewidth, minimum height=3.6cm, inner sep=0pt] (band) {};
+        \node[anchor=east, inner sep=0pt, xshift=-1.7em] at (band.east) {%
+            {\fontsize{23}{29}\selectfont\bfseries #1}%
+        };
+        \node[anchor=east, fill=black!65, minimum width=2pt, minimum height=3.6cm,
+            inner sep=0pt] at ([xshift=-2.5pt]band.east) {};
+    \end{tikzpicture}%
+}
+
+\titleformat{\chapter}[display]%
+    {\normalfont}%
+    {}%
+    {0pt}%
+    {\chaptertitlebox}%
+    []%
+\titleformat{name=\chapter,numberless}[display]%
+    {\normalfont}%
+    {}%
+    {0pt}%
+    {\chaptertitleboxnumberless}%
+    []%
+\titlespacing*{\chapter}{0pt}{0.5cm}{12pt}
+
+% ========== 4. 节 / 子节格式 ==========
+\titleformat{\section}%
+    {\normalfont\large\bfseries\color{ink}}%
+    {\color{accent}\thesection}{0.8em}{}
+\titlespacing*{\section}{0pt}{18pt}{9pt}
+
+\titleformat{\subsection}%
+    {\normalfont\normalsize\bfseries\color{ink}}%
+    {\color{accent}\thesubsection}{0.8em}{}
+\titlespacing*{\subsection}{0pt}{14pt}{7pt}
+
+% 编号格式（内部使用阿拉伯数字，输出中文由 \chinese 处理）
+\renewcommand{\thechapter}{\arabic{chapter}}
+\renewcommand{\thesection}{\thechapter.\arabic{section}}
+\renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
+
+% ========== 5. 目录 ==========
+\RequirePackage{tocloft}
+\setlength{\cftbeforechapskip}{6pt}
+\renewcommand{\cftchapfont}{\bfseries}
+\renewcommand{\cftchapleader}{\cftdotfill{\cftdotsep}}
+\renewcommand{\cftsecdotsep}{\cftdotsep}
+\renewcommand{\cftchappagefont}{\color{accent}\bfseries}
+\setlength{\cftbeforesecskip}{2pt}
+
+% ========== 6. 页眉页脚（经典双面） ==========
+\RequirePackage{fancyhdr}
+\RequirePackage{lastpage}
+\newif\ifmainmatterpages
+\mainmatterpagesfalse
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[RE]{\small\color{muted}\rmfamily\leftmark}      % 偶数页右：章名
+\fancyhead[LO]{\small\color{muted}\rmfamily\rightmark}     % 奇数页左：节名
+\fancyhead[LE,RO]{\small\color{accent}\thepage}             % 页码在外侧
+\renewcommand{\headrulewidth}{0.25pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\chaptermark}[1]{\markboth{第\thechapter 章\quad #1}{}}
+\renewcommand{\sectionmark}[1]{\markright{\thesection\quad #1}}
+
+% 页脚：正文部分显示「第 x 页 / 共 y 页」（由 \mainmatterpagestrue 开启）
+\newcommand{\pagefooter}{%
+    \ifmainmatterpages
+        第\,\thepage\,页\enspace /\enspace 共\,\pageref{LastPage}\,页%
+    \fi
+}
+\fancyfoot[C]{\small\color{muted}\pagefooter}
+
+% 章首页（plain 风格）——也保留页眉与总页数页脚
+\fancypagestyle{plain}{%
+    \fancyhf{}%
+    \fancyhead[RE]{\small\color{muted}\rmfamily\leftmark}%
+    \fancyhead[LO]{\small\color{muted}\rmfamily\rightmark}%
+    \fancyhead[LE,RO]{\small\color{accent}\thepage}%
+    \fancyfoot[C]{\small\color{muted}\pagefooter}%
+    \renewcommand{\headrulewidth}{0.25pt}%
+    \renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height \headrulewidth\hfill}}%
+}
+
+% ========== 7. 段落格式 ==========
+\RequirePackage{indentfirst}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0.25em}
+
+% ========== 8. 定理环境 ==========
+\RequirePackage{amsthm, amssymb}
+\newtheoremstyle{editorial}%
+    {10pt}{10pt}{\itshape}{}% body font and spacing
+    {\bfseries\color{accent}}{.}{0.6em}{}
+\theoremstyle{editorial}
+\newtheorem{theorem}{定理}[chapter]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+
+\theoremstyle{definition}
+\newtheorem{definition}{定义}[chapter]
+\newtheorem{example}{例}[chapter]
+
+\theoremstyle{remark}
+\newtheorem{remark}{注}[chapter]
+
+% ========== 9. 图表支持 ==========
+\RequirePackage{graphicx}
+\graphicspath{{figures/}}          % 图片文件夹（若不存在，编译仍可进行）
+\RequirePackage{caption}
+\captionsetup{font={small, rm}, labelfont={bf, rm}, labelsep=period}
+\RequirePackage{booktabs}          % 三线表
+
+% 如果图片文件不存在，不报错（仅输出占位文字）
+\RequirePackage{letltxmacro}
+\LetLtxMacro{\oldincludegraphics}{\includegraphics}
+\renewcommand{\includegraphics}[2][]{%
+    \IfFileExists{#2}{%
+        \oldincludegraphics[#1]{#2}%
+    }{%
+        \textcolor{gray}{[图片 #2 未找到]}%
+    }%
+}
+
+% ========== 10. 超链接（打印版无颜色） ==========
+\RequirePackage{hyperref}
+\hypersetup{%
+    hidelinks,
+    pdfstartview=FitH,
+    pdfpagemode=UseOutlines
+}
+\RequirePackage{bookmark}   % 消除 outline 警告
+
+% ========== 11. 模板可配置字段（可在 main.tex 中 \renewcommand 覆盖） ==========
+\newcommand{\booktitle}{《书籍标题》}
+\newcommand{\authorname}{作者姓名}
+\newcommand{\publisher}{出版社名称}
+\newcommand{\bookedition}{学术专著\enspace/\enspace B5 EDITION}
+\newcommand{\bookisbn}{978-7-XXXX-XXXX-X}
+
+\endinput

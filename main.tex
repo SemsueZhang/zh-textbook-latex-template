@@ -1,0 +1,60 @@
+% !TeX program = xelatex
+% ============================================================
+%  编辑部教材风格模板（B5 · 深青色强调 · 中文数字）
+%
+%  主文件职责：只做三件事
+%    1. 声明文档类 ctexbook
+%    2. 加载整体样式 template.sty
+%    3. 修改封面字段，并按顺序组装各部件
+%
+%  写正文请进入 chapters/ 下各章文件夹，勿改本文件主体。
+%  封面书名 / 作者 / 出版社 / ISBN 请在下方的「模板字段」中修改。
+% ============================================================
+
+\documentclass[%
+    b5paper,            % B5 纸张 (176mm × 250mm)
+    twoside,            % 双面打印
+    openany,            % 新章可从任意页开始（节省空白页）
+    zihao=-4,           % 小四号字
+    linespread=1.35     % 行距
+]{ctexbook}
+
+\usepackage{template}
+
+% ---------- 模板字段：在此填入本书信息（封面 / 版权页会自动生效） ----------
+\renewcommand{\booktitle}{《书籍标题》}
+\renewcommand{\authorname}{作者姓名}
+\renewcommand{\publisher}{出版社名称}
+\renewcommand{\bookedition}{学术专著\enspace/\enspace B5 EDITION}
+\renewcommand{\bookisbn}{978-7-XXXX-XXXX-X}
+
+\begin{document}
+\pagenumbering{gobble}
+
+% -------- 封面 + 版权页 --------
+\input{frontmatter/cover}
+
+% -------- 前言 --------
+\input{frontmatter/preface}
+
+% -------- 目录 --------
+\clearpage
+\tableofcontents
+\clearpage
+\mainmatterpagestrue
+\pagenumbering{arabic}
+\setcounter{page}{1}
+\pagestyle{fancy}
+
+% -------- 正文章节（每章一个独立文件夹，新章请在此追加 \input） --------
+\input{chapters/ch01-introduction/main}
+\input{chapters/ch02-core-theory/main}
+\input{chapters/ch03-experiments/main}
+
+% -------- 附录（无章节编号） --------
+\input{backmatter/appendix}
+
+% -------- 参考文献（可选：取消下面注释并创建 refs.bib 即可） --------
+% \input{backmatter/references}
+
+\end{document}
